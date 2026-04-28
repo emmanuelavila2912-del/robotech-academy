@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nosotros - RoboTech Academy</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- Fuente -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <h1>🤖 RoboTech Academy</h1>
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="productos.html">Productos</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="citas.html">Citas</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero hero-servicios">
+    <div class="hero-content">
+        <h2>Sobre Nosotros</h2>
+        <p>Conoce quiénes somos y nuestra pasión por la tecnología</p>
+    </div>
+</section>
+
+<!-- INFO -->
+<section class="info fade">
+    <div class="info-contenido">
+        <p>
+            RoboTech Academy es una escuela enfocada en el aprendizaje de la robótica,
+            programación y tecnología para niños, jóvenes y adultos.
+        </p>
+
+        <p>
+            Nuestro objetivo es formar innovadores capaces de crear soluciones tecnológicas
+            para el futuro.
+        </p>
+    </div>
+</section>
+
+<!-- IMAGEN -->
+<section class="imagen fade">
+    <img src="https://images.unsplash.com/photo-1535378620166-273708d44e4c" alt="Robotica estudiantes">
+</section>
+
+<!-- MISION Y VISION -->
+<section class="cards fade">
+    <div class="card">
+        <h3>🎯 Misión</h3>
+        <p>Formar estudiantes capaces de desarrollar tecnología e innovar.</p>
+    </div>
+
+    <div class="card">
+        <h3>🌎 Visión</h3>
+        <p>Ser líderes en educación tecnológica y robótica en el futuro.</p>
+    </div>
+</section>
+
+<!-- EQUIPO -->
+<section class="equipo fade" style="text-align:center; padding:40px;">
+    <h2>Nuestro Equipo</h2>
+
+    <div class="cards">
+        <div class="card">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profesor" style="width:100%; border-radius:10px;">
+            <h3>Ing. Carlos Ruiz</h3>
+            <p>Especialista en robótica</p>
+        </div>
+
+        <div class="card">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Profesora" style="width:100%; border-radius:10px;">
+            <h3>Dra. Ana López</h3>
+            <p>Programación e IA</p>
+        </div>
+
+        <div class="card">
+            <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="Profesor" style="width:100%; border-radius:10px;">
+            <h3>Ing. Juan Pérez</h3>
+            <p>Electrónica</p>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta fade">
+    <h2>Forma parte de RoboTech</h2>
+    <p>Únete y comienza tu camino en la tecnología</p>
+    <a href="citas.html" class="btn">Inscribirme</a>
+</section>
+
+
+<footer>
+    <p>© 2026 RoboTech Academy | Todos los derechos reservados</p>
+    <p>Contacto: robotech@email.com</p>
+</footer>
+
+<!-- JAVASCRIPT (ANIMACIÓN SCROLL) -->
+<script>
+const elementos = document.querySelectorAll(".fade");
+
+function mostrarElementos() {
+    elementos.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        const alturaPantalla = window.innerHeight;
+
+        if (top < alturaPantalla - 100) {
+            el.style.opacity = "1";
+            el.style.transform = "translateY(0)";
+        }
+    });
+}
+
+window.addEventListener("scroll", mostrarElementos);
+window.addEventListener("load", mostrarElementos);
+</script>
+
+</body>
+</html>

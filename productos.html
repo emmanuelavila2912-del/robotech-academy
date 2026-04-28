@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Productos - RoboTech Academy</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- Fuente -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <h1>🤖 RoboTech Academy</h1>
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="productos.html">Productos</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="citas.html">Citas</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero hero-servicios">
+    <div class="hero-content">
+        <h2>Kits y Robots</h2>
+        <p>Todo lo que necesitas para comenzar</p>
+    </div>
+</section>
+
+<!-- FILTRO -->
+<section class="filtro" style="text-align:center; padding:20px;">
+    <button class="btn" onclick="filtrar('todos')">Todos</button>
+    <button class="btn" onclick="filtrar('basico')">Básico</button>
+    <button class="btn" onclick="filtrar('avanzado')">Avanzado</button>
+</section>
+
+<!-- PRODUCTOS -->
+<section class="cards" id="productos">
+
+    <div class="card basico">
+        <h3>🤖 Kit Arduino</h3>
+        <p>Perfecto para principiantes.</p>
+    </div>
+
+    <div class="card basico">
+        <h3>🚗 Robot Seguidor</h3>
+        <p>Ideal para prácticas escolares.</p>
+    </div>
+
+    <div class="card avanzado">
+        <h3>🧠 Kit Avanzado</h3>
+        <p>Incluye sensores y módulos inteligentes.</p>
+    </div>
+
+    <div class="card avanzado">
+        <h3>🤖 Brazo Robótico</h3>
+        <p>Control y automatización avanzada.</p>
+    </div>
+
+</section>
+
+<!-- CTA -->
+<section class="cta">
+    <h2>¿Te interesa alguno?</h2>
+    <p>Contáctanos o agenda una asesoría</p>
+    <a href="citas.html" class="btn">Agendar</a>
+</section>
+
+!-- FOOTER -->
+<footer>
+    <p>© 2026 RoboTech Academy | Todos los derechos reservados</p>
+    <p>Contacto: robotech@email.com</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+function filtrar(tipo) {
+    let productos = document.querySelectorAll("#productos .card");
+
+    productos.forEach(p => {
+        if (tipo === "todos") {
+            p.style.display = "block";
+        } else if (p.classList.contains(tipo)) {
+            p.style.display = "block";
+        } else {
+            p.style.display = "none";
+        }
+    });
+}
+</script>
+
+</body>
+</html>

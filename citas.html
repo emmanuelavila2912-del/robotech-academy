@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Citas - RoboTech Academy</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <h1>🤖 RoboTech Academy</h1>
+    <nav>
+        <ul>
+            <li><a href="inndex.html">Inicio</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="productos.html">Productos</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="citas.html">Citas</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero hero-servicios">
+    <div class="hero-content">
+        <h2>Agenda tu clase</h2>
+        <p>Da el primer paso hacia el mundo de la robótica</p>
+    </div>
+</section>
+
+<!-- FORMULARIO -->
+<section class="formulario-contenedor">
+
+    <!-- INFO -->
+    <div class="info-form">
+        <h2>¿Por qué elegirnos?</h2>
+        <ul>
+            <li>✔ Clases prácticas</li>
+            <li>✔ Profesores expertos</li>
+            <li>✔ Proyectos reales</li>
+            <li>✔ Tecnología actual</li>
+        </ul>
+
+        <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780" 
+        style="width:100%; border-radius:10px; margin-top:20px;">
+    </div>
+
+    <!-- FORM -->
+    <div class="formulario">
+        <form id="formulario">
+
+            <h2>Reserva tu lugar</h2>
+
+            <input type="text" name="nombre" placeholder="Nombre completo" required>
+            <input type="email" name="correo" placeholder="Correo electrónico" required>
+            <input type="text" name="telefono" placeholder="Teléfono" required>
+            <input type="text" name="whatsapp" placeholder="WhatsApp" required>
+
+            <select name="curso" required>
+                <option value="">Selecciona un curso</option>
+                <option>Curso Básico</option>
+                <option>Programación</option>
+                <option>Curso Avanzado</option>
+            </select>
+
+            <button type="submit" class="btn">Enviar</button>
+
+            <p id="mensaje"></p>
+
+        </form>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 RoboTech Academy | Todos los derechos reservados</p>
+    <p>Contacto: robotech@email.com</p>
+</footer>
+
+<script>
+const form = document.getElementById("formulario");
+const mensaje = document.getElementById("mensaje");
+
+form.addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const datos = {
+        nombre: form.nombre.value,
+        correo: form.correo.value,
+        telefono: form.telefono.value,
+        whatsapp: form.whatsapp.value
+    };
+
+    fetch("https://script.google.com/macros/s/AKfycbxzETGvdxufK-oQ9-aTQ3jO-8I0g6-wHjkEjiLNd1VOtyj-8FZJkGTCzsOedkTYyk0BlQ/exec", {
+        method: "POST",
+        body: JSON.stringify(datos)
+    })
+    .then(response => response.text())
+    .then(data => {
+        mensaje.innerHTML = "✅ Datos enviados correctamente";
+        form.reset();
+    })
+    .catch(error => {
+        mensaje.innerHTML = "❌ Error al enviar";
+        console.error(error);
+    });
+});
+</script>
+
+</body>
+</html>
